@@ -336,5 +336,111 @@ function closeFinal(){
 }
 </script>
 </body>
+</html><style>
+#birthdayGate{
+ position:fixed;
+ inset:0;
+ z-index:999999;
+ background:linear-gradient(135deg,#fff0f6,#ffc1da);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:20px;
+ font-family:Georgia,serif;
+ color:#d94f87;
+}
+#birthdayGate h1{font-size:30px}
+#timer{
+ display:flex;
+ gap:10px;
+ margin:20px 0;
+}
+.timeBox{
+ background:white;
+ border-radius:12px;
+ padding:12px 8px;
+ min-width:65px;
+ box-shadow:0 5px 15px #d94f8744;
+}
+.timeBox strong{font-size:23px;display:block}
+.timeBox small{font-size:11px}
+#openBirthday{
+ display:none;
+ background:#ff4f91;
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:16px 45px;
+ font-size:22px;
+ font-weight:bold;
+ margin-top:20px;
+}
+</style>
+
+<div id="birthdayGate">
+ <div style="font-size:55px">🎂💗🎁</div>
+ <h1> Kotha's Birthday </h1>
+ <h2 id="gateTitle">Birthday Countdown</h2>
+
+ <div id="timer">
+  <div class="timeBox"><strong id="days">00</strong><small>Days</small></div>
+  <div class="timeBox"><strong id="hours">00</strong><small>Hours</small></div>
+  <div class="timeBox"><strong id="minutes">00</strong><small>Minutes</small></div>
+  <div class="timeBox"><strong id="seconds">00</strong><small>Seconds</small></div>
+ </div>
+
+ <p id="gateMessage">Something Special Is Waiting For You ❤️</p>
+
+ <button id="openBirthday" onclick="unlockBirthday()">
+  🎁 OPEN 🎁
+ </button>
+</div>
+
+<script>
+const birthdayDate = new Date("2026-12-13T00:00:00+06:00").getTime();
+
+function updateBirthday(){
+ const gate = document.getElementById("birthdayGate");
+
+ if(localStorage.getItem("kothaBirthdayOpened")==="yes"){
+  gate.style.display="none";
+  return;
+ }
+
+ const now = Date.now();
+ const remaining = birthdayDate-now;
+
+ if(remaining<=0){
+  document.getElementById("timer").style.display="none";
+  document.getElementById("gateTitle").innerText="Happy Birthday Kotha! ❤️";
+  document.getElementById("gateMessage").innerText="Your Surprise Is Ready! 🌹";
+  document.getElementById("openBirthday").style.display="inline-block";
+  return;
+ }
+
+ document.getElementById("days").innerText=
+ Math.floor(remaining/86400000);
+
+ document.getElementById("hours").innerText=
+ Math.floor((remaining%86400000)/3600000);
+
+ document.getElementById("minutes").innerText=
+ Math.floor((remaining%3600000)/60000);
+
+ document.getElementById("seconds").innerText=
+ Math.floor((remaining%60000)/1000);
+}
+
+function unlockBirthday(){
+ localStorage.setItem("kothaBirthdayOpened","yes");
+ document.getElementById("birthdayGate").style.display="none";
+}
+
+updateBirthday();
+setInterval(updateBirthday,1000);
+</script>
+</body>
 </html></body>
 </html>
