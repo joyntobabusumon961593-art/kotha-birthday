@@ -1,12 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kotha's Birthday Surprise ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kotha's Birthday Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ background:linear-gradient(135deg,#fff0f6,#ffd6e7);
+ font-family:Georgia,serif;
+ overflow:hidden;
+ color:#d94f87;
+}
+h1{font-size:28px;text-align:center}
+p{font-size:17px}
+.gift{
+ position:relative;
+ width:145px;
+ height:125px;
+ margin-top:65px;
+ cursor:pointer;
+ animation:bounce 2s infinite;
+}
+.box{
+ position:absolute;
+ bottom:0;
+ width:145px;
+ height:95px;
+ background:#ff6fa5;
+ border-radius:8px;
+ box-shadow:0 10px 25px #e78aaa66;
+}
+.box:before{
+ content:"";
+ position:absolute;
+ left:58px;
+ width:29px;
+ height:100%;
+ background:#fff0f6;
+}
+.lid{
+ position:absolute;
+ top:0;
+ left:-8px;
+ width:161px;
+ height:30px;
+ background:#ff4f91;
+ border-radius:8px;
+ transition:.8s;
+}
+.lid:before{
+ content:"";
+ position:absolute;
+ left:67px;
+ width:27px;
+ height:30px;
+ background:#fff0f6;
+}
+.bow{
+ position:absolute;
+ top:-32px;
+ left:50px;
+ width:45px;
+ height:35px;
+ border:9px solid #ff4f91;
+ border-radius:50%;
+}
+.gift.open .lid{
+ transform:translateY(-85px) rotate(-20deg);
+}
+.gift.open .bow{
+ transform:translateY(-85px) rotate(-20deg);
+ transition:.8s;
+}
+@keyframes bounce{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+.hint{margin-top:35px}
+</style>
 </head>
 <body>
-  <h1>Happy Birthday Kotha! ❤️</h1>
-  <p>My Bow & Wife 🎂</p>
+<h1>Happy Birthday Kotha ❤️</h1>
+<p>My Bow & Wife 🌸</p>
+
+<div class="gift" onclick="openGift()" id="gift">
+ <div class="bow"></div>
+ <div class="lid"></div>
+ <div class="box"></div>
+</div>
+
+<p class="hint" id="hint">🎁 Tap the Gift Box 🎁</p>
+
+<script>
+function openGift(){
+ document.getElementById("gift").classList.toggle("open");
+ document.getElementById("hint").innerText=
+ "A Special Surprise For You, Kotha ❤️";
+}
+</script>
 </body>
 </html>
