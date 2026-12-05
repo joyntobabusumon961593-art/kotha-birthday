@@ -93,5 +93,34 @@ function backCard(){
  document.getElementById("card").classList.add("show");
 }
 </script>
+<style>
+.floating{
+ position:fixed;
+ top:-30px;
+ z-index:10;
+ pointer-events:none;
+ animation:fall linear forwards;
+}
+@keyframes fall{
+ 0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+ 100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+</style>
+
+<script>
+function createLoveEffect(){
+ const symbols=["💗","💕","💖","🌸","🌹","💞"];
+ const item=document.createElement("div");
+ item.className="floating";
+ item.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+ item.style.left=Math.random()*100+"vw";
+ item.style.fontSize=(18+Math.random()*20)+"px";
+ item.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(item);
+ setTimeout(()=>item.remove(),8000);
+}
+setInterval(createLoveEffect,450);
+</script>
 </body>
+</html></body>
 </html>
