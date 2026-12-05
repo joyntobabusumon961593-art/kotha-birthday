@@ -187,7 +187,7 @@ setInterval(createLoveEffect,450);
  <h3>Make A Wish, My Love! 💗</h3>
  <p>Close your eyes and make a beautiful wish.</p>
  <button onclick="blowCandle()">Blow The Candle 🕯️</button>
- <p id="wishMessage"></p>
+ <p id="wishMessage"></p><button onclick="showDistance()">Our Love Story ❤️</button>
 </div>
 
 <script>
@@ -200,6 +200,63 @@ function blowCandle(){
  document.getElementById("flame").classList.add("off");
  document.getElementById("wishMessage").innerText=
  "Your wishes deserve to come true, Kotha! ❤️";
+}
+</script>
+</body>
+</html><style>
+.distance{
+ display:none;
+ width:100%;
+ max-width:360px;
+ padding:28px 22px;
+ background:#fff;
+ border:2px solid #ffc1da;
+ border-radius:25px;
+ text-align:center;
+ box-shadow:0 10px 35px #d94f8744;
+ animation:pop .8s ease;
+ position:relative;
+ z-index:12;
+}
+.distance.show{display:block}
+.distance h2{color:#ef5795}
+.distance .bigheart{
+ font-size:55px;
+ animation:beat 1s infinite;
+}
+.distance p{
+ color:#87435f;
+ line-height:1.9;
+}
+</style>
+
+<div class="distance" id="distance">
+ <div class="bigheart">💗</div>
+ <h2>Miles Apart, But Together ❤️</h2>
+ <p>My Dear Kotha,</p>
+ <p>
+ Even though we are miles apart,
+ you are always close to my heart.
+ Distance can never change my love for you.
+ </p>
+ <p>
+ তোমার থেকে অনেক দূরে থাকলেও,
+ আমার প্রতিটি ভাবনায় তুমি আছো।
+ একদিন সব দূরত্ব শেষ হবে।
+ </p>
+ <h3>Missing You So Much! 🥺❤️</h3>
+ <p>Forever Yours, Joynto 💌</p>
+ <button onclick="backCake()">Back 🎂</button>
+</div>
+
+<script>
+function showDistance(){
+ document.getElementById("cakeSection").classList.remove("show");
+ document.getElementById("distance").classList.add("show");
+}
+function backCake(){
+ document.getElementById("distance").classList.remove("show");
+ document.getElementById("cakeSection").classList.add("show");
 }
 </script>
 </body>
