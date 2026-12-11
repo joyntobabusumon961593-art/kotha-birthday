@@ -399,7 +399,7 @@ function closeFinal(){
 </div>
 
 <script>
-const birthdayDate = new Date("2026-12-13T00:00:00+06:00").getTime();
+const birthdayDate = Date.now() + 2 * 60 * 1000; // TEST: 2 minutes from page load
 
 function updateBirthday(){
  const gate = document.getElementById("birthdayGate");
