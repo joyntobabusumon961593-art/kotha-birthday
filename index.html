@@ -404,7 +404,7 @@ const birthdayDate = new Date("2026-12-13T00:05:00+06:00").getTime(); // Banglad
 function updateBirthday(){
  const gate = document.getElementById("birthdayGate");
 
- if(localStorage.getItem("kothaBirthdayOpened")==="yes"){
+ if(localStorage.getItem("kothaBirthdayOpened2026")==="yes"){
   gate.style.display="none";
   return;
  }
@@ -434,7 +434,7 @@ function updateBirthday(){
 }
 
 function unlockBirthday(){
- localStorage.setItem("kothaBirthdayOpened","yes");
+ localStorage.setItem("kothaBirthdayOpened2026","yes");
  document.getElementById("birthdayGate").style.display="none";
 }
 
