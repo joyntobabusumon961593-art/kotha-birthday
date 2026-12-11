@@ -399,7 +399,7 @@ function closeFinal(){
 </div>
 
 <script>
-const birthdayDate = Date.now() + 2 * 60 * 1000; // TEST: 2 minutes from page load
+const birthdayDate = new Date("2026-12-13T00:05:00+06:00").getTime(); // Bangladesh time
 
 function updateBirthday(){
  const gate = document.getElementById("birthdayGate");
