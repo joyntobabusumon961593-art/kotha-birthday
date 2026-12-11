@@ -352,7 +352,13 @@ function closeFinal(){
  color:#d94f87;
 }
 #birthdayGate h1{font-size:30px}
-#husbandWish{font-family:Georgia,serif;font-size:clamp(19px,5vw,27px);font-weight:bold;color:#a51c67;margin:0 0 18px;padding:12px 16px;border-bottom:2px solid #f28ab7;text-shadow:0 2px 5px #ffffff;line-height:1.35}
+#husbandWish{width:min(94%,560px);margin:0 0 22px;text-align:center;position:relative;line-height:1.15}
+#wishTop{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(25px,7vw,42px);font-weight:bold;font-style:italic;color:#75105f;text-shadow:0 2px 0 #fff;line-height:1.12;padding:0 4px 13px}
+#wishRibbon{position:relative;display:block;margin:0 auto;width:88%;padding:13px 8px;background:linear-gradient(100deg,#d90062,#ff1680,#c90059);color:white;font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(22px,6vw,34px);font-weight:bold;font-style:italic;text-shadow:0 2px 3px #8c164b;box-shadow:0 5px 10px #b51b6255;border-radius:4px}
+#wishRibbon:before,#wishRibbon:after{content:"";position:absolute;top:8px;width:24px;height:100%;background:#ad0750;z-index:-1}
+#wishRibbon:before{left:-13px;transform:skewY(16deg)}
+#wishRibbon:after{right:-13px;transform:skewY(-16deg)}
+#wishHeart{color:#c90059;font-size:27px;margin-top:7px;letter-spacing:12px}
 #timer{
  display:flex;
  gap:10px;
@@ -381,7 +387,11 @@ function closeFinal(){
 </style>
 
 <div id="birthdayGate">
- <div id="husbandWish">Tumr praner swamir pokkhe theke birthday Wish 😌🫶</div>
+ <div id="husbandWish">
+  <div id="wishTop">Tumr praner swamir<br>pokkhe theke</div>
+  <div id="wishRibbon">birthday Wish 😌🫶</div>
+  <div id="wishHeart">━━ ♥ ━━</div>
+ </div>
  <div style="font-size:55px">🎂💗🎁</div>
  <h1> Kotha's Birthday </h1>
  <h2 id="gateTitle">Birthday Countdown</h2>
